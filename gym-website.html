@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Website</title>
+<meta name="claude:search" content="A gym website template with timings, fees, owner contact, social links, reviews and a message form. Dark, mobile friendly design.">
+<style>
+:root{--bg:#101113;--card:#1b1d21;--text:#f2f2f2;--muted:#a9adb5;--acc:#ff5a1f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
+a{color:var(--acc)}
+nav{position:sticky;top:0;background:#000d;display:flex;flex-wrap:wrap;gap:14px;padding:12px 20px}
+nav a{text-decoration:none;color:var(--text)}
+header{text-align:center;padding:80px 20px;background:linear-gradient(135deg,#2a1208,#101113)}
+h1{font-size:clamp(2rem,8vw,3.5rem);line-height:1.2}
+h2{color:var(--acc);margin-bottom:16px}
+section{max-width:900px;margin:0 auto;padding:40px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:20px}
+.price{font-size:2rem;font-weight:700}
+.btn{display:inline-block;margin-top:20px;background:var(--acc);color:#111;padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none}
+small{color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+td{padding:10px;border-bottom:1px solid #333}
+footer{text-align:center;padding:30px;color:var(--muted)}
+label{display:block;margin-top:10px}
+input,textarea{width:100%;padding:12px;margin-top:4px;border-radius:8px;border:1px solid #444;background:var(--bg);color:var(--text);font:inherit}
+</style>
+</head>
+<body>
+<!-- Replace the text in [ ] and the X placeholders with your own details -->
+<nav>
+  <a href="#about">About</a><a href="#timing">Timing</a><a href="#fees">Fees</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a href="#message">Message</a>
+</nav>
+
+<header>
+  <h1>[Your Gym Name]</h1>
+  <p>Fit body, strong mind. Start today!</p>
+  <a class="btn" href="#contact">Join Now</a>
+</header>
+
+<section id="about">
+  <h2>About Our Gym</h2>
+  <p>[Gym name] offers modern machines, free weights, a cardio area and experienced trainers. Workout plans for everyone, from beginners to advanced.</p>
+  <div class="grid" style="margin-top:16px">
+    <div class="card">🏋️ Weight Training</div>
+    <div class="card">🏃 Cardio</div>
+    <div class="card">🧑‍🏫 Personal Trainer</div>
+  </div>
+</section>
+
+<section id="timing">
+  <h2>Opening Days &amp; Hours</h2>
+  <table>
+    <tr><td>Monday to Saturday</td><td>5:00 AM – 11:00 AM<br>4:00 PM – 10:00 PM</td></tr>
+    <tr><td>Sunday</td><td>Closed</td></tr>
+  </table>
+</section>
+
+<section id="fees">
+  <h2>Membership Fees</h2>
+  <div class="grid">
+    <div class="card"><h3>Monthly</h3><p class="price">₹800</p><p>1 month</p></div>
+    <div class="card"><h3>Quarterly</h3><p class="price">₹2,100</p><p>3 months</p></div>
+    <div class="card"><h3>Yearly</h3><p class="price">₹7,000</p><p>12 months</p></div>
+  </div>
+  <p><small>Admission fee: ₹500 (one time)</small></p>
+</section>
+
+<section id="reviews">
+  <h2>Member Reviews</h2>
+  <p><small>Placeholders: add real reviews from your members, with their permission.</small></p>
+  <div class="grid">
+    <div class="card">⭐ [Rating]<p>"[Member review]"</p><small>— [Member name]</small></div>
+    <div class="card">⭐ [Rating]<p>"[Member review]"</p><small>— [Member name]</small></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    <p><b>Owner:</b> [Owner name]</p>
+    <p><b>Phone:</b> <a href="tel:+91XXXXXXXXXX">+91 XXXXXXXXXX</a></p>
+    <p><b>Instagram:</b> <a href="https://instagram.com/yourid">@yourid</a></p>
+    <p><b>Facebook:</b> <a href="https://facebook.com/yourid">yourid</a></p>
+    <p><b>Address:</b> [Gym address]</p>
+  </div>
+</section>
+
+<section id="message">
+  <h2>Send Us a Message</h2>
+  <div class="card">
+    <label for="name">Your name</label>
+    <input id="name" autocomplete="name">
+    <label for="msg">Your message</label>
+    <textarea id="msg" rows="4"></textarea>
+    <a class="btn" id="send" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+</section>
+
+<footer>© 2026 [Your Gym Name]</footer>
+<script>
+// Change this to the gym's WhatsApp number (91 + 10 digits)
+const PHONE = "91XXXXXXXXXX";
+const nameBox = document.getElementById("name");
+const msgBox = document.getElementById("msg");
+function update() {
+  const text = "Name: " + nameBox.value + "\nMessage: " + msgBox.value;
+  document.getElementById("send").href =
+    "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+}
+nameBox.addEventListener("input", update);
+msgBox.addEventListener("input", update);
+function start(saved) {
+  nameBox.value = saved.n || nameBox.value;
+  msgBox.value = saved.m || msgBox.value;
+  update();
+}
+window.claude?.hot?.snapshot(() => ({ n: nameBox.value, m: msgBox.value }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start({});
+</script>
+</body>
+</html>
